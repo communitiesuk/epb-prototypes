@@ -21,6 +21,6 @@
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
-    "prettier-plugin-nunjucks": "^0.2.3"
+    "prettier-plugin-nunjucks": "^0.2.4"
   }
 }
