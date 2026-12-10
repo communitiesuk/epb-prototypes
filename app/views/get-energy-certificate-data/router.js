@@ -14,6 +14,7 @@ function randomToken(length) {
 export const accountRouter = express.Router();
 
 accountRouter.use('/', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
   if (req.method === 'GET') {
     res.locals.flash = req.session.flash;
     delete req.session.flash;
