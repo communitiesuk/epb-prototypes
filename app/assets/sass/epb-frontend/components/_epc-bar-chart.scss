@@ -8,7 +8,7 @@
 }
 
 .bar-chart::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 5px;
@@ -219,11 +219,7 @@
     margin-bottom: 20px;
   }
 
-  #accessible-table-version
-    > table
-    > tbody
-    > tr:nth-child(1)
-    > td:nth-child(2) {
+  #accessible-table-version > table > tbody > tr:nth-child(1) > td:nth-child(2) {
     width: 66% !important;
   }
 

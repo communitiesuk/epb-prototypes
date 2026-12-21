@@ -1,7 +1,8 @@
 {
   "scripts": {
-    "format": "prettier . --write",
-    "lint": "eslint . && prettier . --check",
+    "fmt": "prettier . --write",
+    "lint": "prettier . --check && npx @biomejs/biome check",
+    "lint-fix": "npx @biomejs/biome check --write",
     "dev": "govuk-prototype-kit dev",
     "start": "govuk-prototype-kit serve"
   },
@@ -16,9 +17,8 @@
     "jquery": "^4.1.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "prettier-plugin-nunjucks": "^0.2.4"

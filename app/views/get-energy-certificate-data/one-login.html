@@ -1,49 +1,18 @@
-{% set serviceName %}
-{% endset %}
+{% set serviceName %} {% endset %} {% extends "layouts/main.html" %} {% block govukHeader %} {% if data.signedIn %} {{
+govukOneLoginServiceHeader({ signOutFormAction: "/get-energy-certificate-data/sign-out", oneLoginLink:
+"/get-energy-certificate-data/one-login" }) }} {% else %} {{ govukHeader({ homepageUrl: "/" }) }} {% endif %} {%
+endblock %} {% block govukServiceNavigation %} {{ govukServiceNavigation({ serviceName: "GOV.UK One Login", serviceUrl:
+"/get-energy-certificate-data/one-login" }) }} {% endblock %} {% block pageTitle %} {% if data.signedIn %} Your One
+Login account {% else %} Sign in to GOV.UK One Login - GOV.UK {% endif %} {% endblock %} {% block content %} {% if
+data.signedIn %}
+<h1 class="govuk-heading-xl">Your One Login account</h1>
 
-{% extends "layouts/main.html" %}
+<p>Hi {{ data.email }}</p>
+{% else %}
+<h1 class="govuk-heading-xl">Sign in to One Gov</h1>
 
-{% block govukHeader %}
-  {% if data.signedIn %}
-    {{ govukOneLoginServiceHeader({
-      signOutFormAction: "/get-energy-certificate-data/sign-out",
-      oneLoginLink: "/get-energy-certificate-data/one-login"
-    }) }}
-  {% else %}
-    {{ govukHeader({
-      homepageUrl: "/"
-    }) }}
-  {% endif %}
-{% endblock %}
-
-{% block govukServiceNavigation %}
-  {{ govukServiceNavigation({
-    serviceName: "GOV.UK One Login",
-    serviceUrl: "/get-energy-certificate-data/one-login"
-  }) }}
-{% endblock %}
-
-{% block pageTitle %}
-  {% if data.signedIn %}
-    Your One Login account
-  {% else %}
-    Sign in to GOV.UK One Login - GOV.UK
-  {% endif %}
-{% endblock %}
-
-{% block content %}
-  {% if data.signedIn %}
-    <h1 class='govuk-heading-xl'>Your One Login account</h1>
-
-    <p>Hi {{ data.email }}</p>
-  {% else %}
-    <h1 class='govuk-heading-xl'>Sign in to One Gov</h1>
-
-    <form method='post'>
-      <input type='hidden' name='signedIn' value='true' />
-      {{ govukButton({
-        text: "Sign in"
-      }) }}
-    </form>
-  {% endif %}
-{% endblock %}
+<form method="post">
+  <input type="hidden" name="signedIn" value="true">
+  {{ govukButton({ text: "Sign in" }) }}
+</form>
+{% endif %} {% endblock %}

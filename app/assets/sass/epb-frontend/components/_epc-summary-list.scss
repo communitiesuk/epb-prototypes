@@ -27,7 +27,7 @@
     align-items: flex-start;
   }
 
-  .epc-summary-cards-row > [class*='govuk-grid-column-'] {
+  .epc-summary-cards-row > [class*="govuk-grid-column-"] {
     display: flex;
     flex-direction: column;
   }
@@ -81,9 +81,7 @@
   font-weight: bold;
 }
 
-#other-property-information
-  .govuk-summary-list__row:not(:first-child)
-  dt.govuk-summary-list__key {
+#other-property-information .govuk-summary-list__row:not(:first-child) dt.govuk-summary-list__key {
   font-weight: normal;
 }
 

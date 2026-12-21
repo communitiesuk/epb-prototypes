@@ -1,14 +1,10 @@
 import { randomInt } from 'node:crypto';
 import express from 'express';
 
-const alphabet =
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 
 function randomToken(length) {
-  return Array.from(
-    { length },
-    () => alphabet[randomInt(alphabet.length)],
-  ).join('');
+  return Array.from({ length }, () => alphabet[randomInt(alphabet.length)]).join('');
 }
 
 export const accountRouter = express.Router();
@@ -39,9 +35,7 @@ accountRouter.post('/way-to-access-data', (req, res, next) => {
   const accessType = req.body.access_type;
 
   if (accessType === 'download') {
-    return res.redirect(
-      '/get-energy-certificate-data/authenticated/type-of-properties',
-    );
+    return res.redirect('/get-energy-certificate-data/authenticated/type-of-properties');
   }
 
   if (accessType === 'api') {
@@ -55,34 +49,24 @@ accountRouter.post('/authenticated/type-of-properties', (req, res, next) => {
   const type = req.body.type_of_properties;
 
   if (type === 'domestic') {
-    return res.redirect(
-      '/get-energy-certificate-data/authenticated/domestic-properties',
-    );
+    return res.redirect('/get-energy-certificate-data/authenticated/domestic-properties');
   }
 
   if (type === 'non-domestic') {
-    return res.redirect(
-      '/get-energy-certificate-data/authenticated/non-domestic-properties',
-    );
+    return res.redirect('/get-energy-certificate-data/authenticated/non-domestic-properties');
   }
 
   if (type === 'display') {
-    return res.redirect(
-      '/get-energy-certificate-data/authenticated/public-properties',
-    );
+    return res.redirect('/get-energy-certificate-data/authenticated/public-properties');
   }
 
   next();
 });
 
 accountRouter.post('/one-login', (req, res) => {
-  const referer =
-    req.session.data.referer ||
-    '/get-energy-certificate-data/authenticated/account-details';
+  const referer = req.session.data.referer || '/get-energy-certificate-data/authenticated/account-details';
 
-  req.session.data.bearerTokens ??= [
-    { createdAt: new Date(2026, 0, 1), value: randomToken(22) },
-  ];
+  req.session.data.bearerTokens ??= [{ createdAt: new Date(2026, 0, 1), value: randomToken(22) }];
   req.session.data.subscribed ??= true;
   req.session.data.email ??= 'sparkle.rath@osinski-shields.test';
   req.session.data.signedIn = true;
@@ -91,17 +75,17 @@ accountRouter.post('/one-login', (req, res) => {
   res.redirect(referer);
 });
 
-accountRouter.post('/authenticated/delete-account', function (req, res) {
+accountRouter.post('/authenticated/delete-account', (req, res) => {
   req.session.data = {};
   res.redirect('/get-energy-certificate-data/account-deleted');
 });
 
-accountRouter.post('/sign-out', function (req, res) {
+accountRouter.post('/sign-out', (req, res) => {
   req.session.data.signedIn = false;
   return res.redirect('/get-energy-certificate-data/sign-out');
 });
 
-accountRouter.post('/authenticated/create-bearer-token', function (req, res) {
+accountRouter.post('/authenticated/create-bearer-token', (req, res) => {
   req.session.data.bearerTokens.push({
     createdAt: new Date(),
     value: randomToken(22),
@@ -110,19 +94,16 @@ accountRouter.post('/authenticated/create-bearer-token', function (req, res) {
   res.redirect('/get-energy-certificate-data/authenticated/account-details');
 });
 
-accountRouter.get(
-  '/authenticated/create-legacy-bearer-token',
-  function (req, res) {
-    req.session.data.bearerTokens.push({
-      createdAt: new Date(),
-      value: randomToken(64),
-    });
-    req.session.flash = 'Bearer token created';
-    res.redirect('/get-energy-certificate-data/authenticated/account-details');
-  },
-);
+accountRouter.get('/authenticated/create-legacy-bearer-token', (req, res) => {
+  req.session.data.bearerTokens.push({
+    createdAt: new Date(),
+    value: randomToken(64),
+  });
+  req.session.flash = 'Bearer token created';
+  res.redirect('/get-energy-certificate-data/authenticated/account-details');
+});
 
-accountRouter.post('/authenticated/delete-bearer-token', function (req, res) {
+accountRouter.post('/authenticated/delete-bearer-token', (req, res) => {
   const index = req.session.data.index;
   delete req.session.data.index;
   req.session.data.bearerTokens.splice(index, 1);
@@ -130,7 +111,7 @@ accountRouter.post('/authenticated/delete-bearer-token', function (req, res) {
   res.redirect('/get-energy-certificate-data/authenticated/account-details');
 });
 
-accountRouter.post('/authenticated/service-updates', function (req, res) {
+accountRouter.post('/authenticated/service-updates', (req, res) => {
   const subscribed = req.session.data.subscribed === 'true';
   req.session.data.subscribed = subscribed;
   if (subscribed) {

@@ -1,11 +1,11 @@
 // print CSS rules for all certificates except DEC (which needs to be displayed on a wall)
 
 $govuk-global-styles: true;
-$govuk-assets-path: '';
+$govuk-assets-path: "";
 
-@import './node_modules/govuk-frontend/govuk/all';
-@import 'epb-frontend/components/_print';
-@import 'epb-frontend/components/epc-box';
+@import "./node_modules/govuk-frontend/govuk/all";
+@import "epb-frontend/components/_print";
+@import "epb-frontend/components/epc-box";
 
 //hack to target safari (10.1+) ONLY as print rendering significantly different
 //see https://browserstrangeness.bitbucket.io/css_hacks.html#safari

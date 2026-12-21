@@ -1,84 +1,52 @@
-{% from "get-energy-certificate-data/components/bearer-tokens.html" import epbBearerTokens %}
-{% extends "get-energy-certificate-data/layouts/main.html" %}
+{% from "get-energy-certificate-data/components/bearer-tokens.html" import epbBearerTokens %} {% extends
+"get-energy-certificate-data/layouts/main.html" %} {% set section = "account" %} {% block pageTitle %} Account details -
+GOV.UK {% endblock %} {% block content %}
+<div class="epb-reading-width">
+  {{ foo }} {% if flash %} {% call govukNotificationBanner({ type: "success" }) %} {{ flash }} {% endcall %} {% endif %}
 
-{% set section = "account" %}
+  <h1 class="govuk-heading-xl">Account details</h1>
 
-{% block pageTitle %}
-  Account details - GOV.UK
-{% endblock %}
+  <h2 class="govuk-heading-m govuk-!-padding-top-4">Bearer tokens</h2>
 
-{% block content %}
-  <div class='epb-reading-width'>
-    {{ foo }}
-    {% if flash %}
-      {% call govukNotificationBanner({
-          type: "success"
-        })
-      %}
-        {{ flash }}
-      {% endcall %}
-    {% endif %}
+  {{ epbBearerTokens(data, true) }}
 
-    <h1 class='govuk-heading-xl'>Account details</h1>
+  <h2 class="govuk-heading-m govuk-!-padding-top-4">Service update emails</h2>
 
-    <h2 class='govuk-heading-m govuk-!-padding-top-4'>Bearer tokens</h2>
+  <p>We will send emails to subscribed users about major changes to the service such as:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>changes to the API</li>
+    <li>changes to the published data</li>
+    <li>notice about interruptions to the service.</li>
+  </ul>
 
-    {{ epbBearerTokens(data, true) }}
+  <dl class="govuk-summary-list govuk-summary-list--epb">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Subscription</dt>
+      <dd class="govuk-summary-list__value">
+        {% if data.subscribed %} Subscribed to service updates {% else %} Not subscribed to service updates {% endif %}
+      </dd>
+      <dd class="govuk-summary-list__actions">
+        <a href="/get-energy-certificate-data/authenticated/service-updates">
+          Change
+          <span class="govuk-visually-hidden"> service update subscription </span>
+        </a>
+      </dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Email address</dt>
+      <dd id="{{ bearerDomId }}" class="govuk-summary-list__value">{{ data.email }}</dd>
+      <dd class="govuk-summary-list__actions epb-whitespace-nowrap">
+        <a class="govuk-link" href="/get-energy-certificate-data/authenticated/change-email">Change</a>
+      </dd>
+    </div>
+  </dl>
 
-    <h2 class='govuk-heading-m govuk-!-padding-top-4'>Service update emails</h2>
+  <h2 class="govuk-heading-m govuk-!-padding-top-4">Delete your data</h2>
 
-    <p>
-      We will send emails to subscribed users about major changes to the service
-      such as:
-    </p>
-    <ul class='govuk-list govuk-list--bullet'>
-      <li>changes to the API</li>
-      <li>changes to the published data</li>
-      <li>notice about interruptions to the service.</li>
-    </ul>
-
-    <dl class='govuk-summary-list govuk-summary-list--epb'>
-      <div class='govuk-summary-list__row'>
-        <dt class='govuk-summary-list__key'>Subscription</dt>
-        <dd class='govuk-summary-list__value'>
-          {% if data.subscribed %}
-            Subscribed to service updates
-          {% else %}
-            Not subscribed to service updates
-          {% endif %}
-        </dd>
-        <dd class='govuk-summary-list__actions'>
-          <a href='/get-energy-certificate-data/authenticated/service-updates'>
-            Change
-            <span class='govuk-visually-hidden'> service update subscription </span>
-            </a>
-        </dd>
-      </div>
-      <div class='govuk-summary-list__row'>
-        <dt class='govuk-summary-list__key'>Email address</dt>
-        <dd id='{{ bearerDomId }}' class='govuk-summary-list__value'>
-          {{ data.email }}
-        </dd>
-        <dd class='govuk-summary-list__actions epb-whitespace-nowrap'>
-          <a
-            class='govuk-link'
-            href='/get-energy-certificate-data/authenticated/change-email'
-          >Change</a>
-        </dd>
-      </div>
-    </dl>
-
-    <h2 class='govuk-heading-m govuk-!-padding-top-4'>Delete your data</h2>
-
-    <p>Delete your account information stored by this service.</p>
-    <p>
-      You will no longer be able to use the service or API, and you will stop
-      receiving email updates.
-    </p>
-    <p>
-      <a href='/get-energy-certificate-data/authenticated/delete-account'>
-        Delete your data </a>
-    </p>
-
-  </div>
+  <p>Delete your account information stored by this service.</p>
+  <p>You will no longer be able to use the service or API, and you will stop receiving email updates.</p>
+  <p>
+    <a href="/get-energy-certificate-data/authenticated/delete-account"> Delete your data </a>
+  </p>
+</div>
 {% endblock %}

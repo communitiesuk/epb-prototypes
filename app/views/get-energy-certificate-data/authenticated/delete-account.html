@@ -1,49 +1,28 @@
-{% extends "get-energy-certificate-data/layouts/main.html" %}
+{% extends "get-energy-certificate-data/layouts/main.html" %} {% set section = "account" %} {% block pageTitle %} Delete
+your data - GOV.UK {% endblock %} {{ backLink }} {% set backLink =
+"/get-energy-certificate-data/authenticated/account-details" %} {{ backLink }} {% block content %}
+<h1 class="govuk-heading-xl">Delete your data</h1>
 
-{% set section = "account" %}
+<div class="epb-reading-width">
+  <p>
+    This will permanently delete the account information stored by this service. This includes your email address and
+    any saved preferences.
+  </p>
 
-{% block pageTitle %}
-  Delete your data - GOV.UK
-{% endblock %}
+  <p>
+    This will not delete your GOV.UK One Login account. To delete your One Login account,
+    <a href="https://www.gov.uk/guidance/deleting-your-govuk-one-login"> follow the GOV.UK One Login guidance </a>
+  </p>
 
-{{ backLink }}
-{% set backLink = "/get-energy-certificate-data/authenticated/account-details" %}
-{{ backLink }}
+  <p>If you delete your account, you will:</p>
 
-{% block content %}
-  <h1 class='govuk-heading-xl'>Delete your data</h1>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>stop receiving email updates</li>
+    <li>lose access to the API (any existing API tokens will stop working)</li>
+  </ul>
 
-  <div class='epb-reading-width'>
-
-    <p>
-      This will permanently delete the account information stored by this
-      service. This includes your email address and any saved preferences.
-    </p>
-
-    <p>
-      This will not delete your GOV.UK One Login account. To delete your One
-      Login account,
-      <a href='https://www.gov.uk/guidance/deleting-your-govuk-one-login'>
-        follow the GOV.UK One Login guidance </a>
-    </p>
-
-    <p>If you delete your account, you will:</p>
-
-    <ul class='govuk-list govuk-list--bullet'>
-      <li>stop receiving email updates</li>
-      <li>
-        lose access to the API (any existing API tokens will stop working)
-      </li>
-    </ul>
-
-    <form
-      action='/get-energy-certificate-data/authenticated/delete-account'
-      method='post'
-    >
-      <button
-        class='govuk-button govuk-button--warning govuk-!-margin-right-2'
-        type='submit'
-      >Delete account</button>
-    </form>
-  </div>
+  <form action="/get-energy-certificate-data/authenticated/delete-account" method="post">
+    <button class="govuk-button govuk-button--warning govuk-!-margin-right-2" type="submit">Delete account</button>
+  </form>
+</div>
 {% endblock %}

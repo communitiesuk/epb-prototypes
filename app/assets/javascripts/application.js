@@ -49,9 +49,7 @@ class CopyToClipboardElement extends HTMLElement {
   }
 
   get target() {
-    const element = this.ownerDocument.getElementById(
-      this.getAttribute('target'),
-    );
+    const element = this.ownerDocument.getElementById(this.getAttribute('target'));
     if (!element) {
       console.warn(`missing target element for`, this);
     }
@@ -68,7 +66,7 @@ class CopyToClipboardElement extends HTMLElement {
     }
     clearTimeout(this.#blurTimeout);
     try {
-      await navigator.clipboard.writeText(this.target?.innerText?.trim());
+      await navigator.clipboard.writeText(this.target?.textContent?.trim());
     } catch (e) {
       // Ignore copy errors
       console.error(e);

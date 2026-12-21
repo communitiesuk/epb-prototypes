@@ -56,7 +56,7 @@
 }
 
 .rating-bubble::after {
-  content: '';
+  content: "";
   position: absolute;
   width: 32px;
   height: 32px;
@@ -260,7 +260,7 @@
 }
 
 .rating-bubble.two-col .rating-col::after {
-  content: '';
+  content: "";
   display: block;
   height: 1.2rem;
 }
@@ -278,11 +278,7 @@
   gap: 7px;
 }
 
-#main-content
-  > div:nth-child(4)
-  > div
-  > div.rating-bar.full-column-bar
-  > div.box.c.active,
+#main-content > div:nth-child(4) > div > div.rating-bar.full-column-bar > div.box.c.active,
 .rating-bar.full-column-bar > div.box.d.active {
   align-items: center;
   padding-top: 0;
